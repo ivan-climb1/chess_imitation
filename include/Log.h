@@ -3,10 +3,9 @@
 
 #include <string_view>
 
-class Log
+namespace chess::log
 {
-public:
-	static void Write(std::string_view message);
-};
+	void Write(std::string_view message);
+}
 
 #endif /* LOG_H */

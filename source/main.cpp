@@ -4,10 +4,12 @@
 
 int main()
 {
-	std::cout << "Chess game" << std::endl;
+	std::cout << "Hello! This programm imitation chess game!" << std::endl;
 
-	Simulation simulation(1);
+	chess::Simulation simulation(4);
 	simulation.Start();
+
+	std::cout << "Finish! Goodbye" << std::endl;
 
 	return 0;
 }

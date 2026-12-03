@@ -6,15 +6,18 @@
 
 #include <vector>
 
-class Simulation
+namespace chess
 {
-public:
-	explicit Simulation(int rook_count);
-	void Start();
+	class Simulation
+	{
+	public:
+		explicit Simulation(int rook_count);
+		void Start();
 
-private:
-	Board m_board;
-	std::vector<Rook> m_rooks;
-};
+	private:
+		std::shared_ptr<Board> m_board;
+		std::vector<Rook> m_rooks;
+	};
+}
 
 #endif /* SIMULATION_H */

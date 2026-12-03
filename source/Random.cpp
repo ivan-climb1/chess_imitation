@@ -1,59 +1,64 @@
 #include "Random.h"
 
-#include <mutex>
+#include "Definitions.h"
+
 #include <random>
 
 #include "Log.h"
 
-int Random::Board_index()
+namespace chess
 {
-	return random_between(0, BOARD_SIZE - 1);
-}
-
-Square Random::Next_square(Square current)
-{
-	Square target{current};
-
-	if (need_move_by_columns())
+	Random::Random():
+		m_engine{std::random_device{}()}
 	{
-		target.col = other_in_range(0, BOARD_SIZE - 1, current.col);
-	}
-	else
-	{
-		target.row = other_in_range(0, BOARD_SIZE - 1, current.row);
 	}
 
-	Log::Write("get new sqare row = " + std::to_string(target.row) + "; column = " + std::to_string(target.col));
-	return target;
-}
-
-int Random::other_in_range(int min, int max, int current)
-{
-	const int candidate{random_between(min, max)};
-	if (candidate != current)
+	int Random::Board_index()
 	{
-		return candidate;
+		return random_between(0, BOARD_SIZE - 1);
 	}
 
-	if (current > min)
+	Square Random::Next_square(Square current)
 	{
-		return current - 1;
+		Square target{current};
+
+		if (need_move_by_columns())
+		{
+			target.col = other_in_range(0, BOARD_SIZE - 1, current.col);
+		}
+		else
+		{
+			target.row = other_in_range(0, BOARD_SIZE - 1, current.row);
+		}
+
+		log::Write("get new sqare row = " + std::to_string(target.row) + "; column = " + std::to_string(target.col));
+		return target;
 	}
 
-	return min + 1;
-}
+	int Random::other_in_range(int min, int max, int current)
+	{
+		const int candidate{random_between(min, max)};
+		if (candidate != current)
+		{
+			return candidate;
+		}
 
-int Random::random_between(int min, int max)
-{
-	static std::mutex mutex;
-	static std::mt19937 engine{std::random_device{}()};
+		if (current > min)
+		{
+			return current - 1;
+		}
 
-	std::lock_guard lock{mutex};
-	std::uniform_int_distribution<int> dist(min, max);
-	return dist(engine);
-}
+		return min + 1;
+	}
 
-int Random::need_move_by_columns()
-{
-	return random_between(0, 1) == 0;
+	int Random::random_between(int min, int max)
+	{
+		std::uniform_int_distribution<int> dist(min, max);
+		return dist(m_engine);
+	}
+
+	int Random::need_move_by_columns()
+	{
+		return random_between(0, 1) == 0;
+	}
 }
