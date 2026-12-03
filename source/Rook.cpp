@@ -23,7 +23,8 @@ namespace chess
 
 	void Rook::Run()
 	{
-		for (std::size_t step{1}; step <= TOTAL_STEPS; ++step)
+		std::size_t step{0};
+		while (step < TOTAL_STEPS)
 		{
 			Square current{m_board->Get_position(m_id)};
 			Square target{m_random.Next_square(current)};
@@ -31,18 +32,19 @@ namespace chess
 			const bool isMoved{m_board->Move_roock(m_id, target)};
 			if (isMoved)
 			{
+				++step;
 				log::Write("Rook " + std::to_string(m_id) + " move number " + std::to_string(step) +
 						   " -> (" + std::to_string(target.row) + ", " + std::to_string(target.col) + ")");
+
+				if (step < TOTAL_STEPS)
+				{
+					std::this_thread::sleep_for(SLEEP_TIME);
+				}
 			}
 			else
 			{
 				log::Write("Rook " + std::to_string(m_id) + " move number " + std::to_string(step) +
 						   " -> timeout");
-			}
-
-			if (step < TOTAL_STEPS)
-			{
-				std::this_thread::sleep_for(SLEEP_TIME);
 			}
 		}
 	}
