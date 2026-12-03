@@ -4,7 +4,7 @@ This repository implements chess game. Several rooks move simultaneously across 
 
 ### How to build
 
-Gust run `build.sh` script and wait. It will build everything!
+Just run `build.sh` script and wait. It will build everything!
 
 ### How to run
 
