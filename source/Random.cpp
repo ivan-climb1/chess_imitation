@@ -4,8 +4,6 @@
 
 #include <random>
 
-#include "Log.h"
-
 namespace chess
 {
 	Random::Random():
@@ -31,7 +29,6 @@ namespace chess
 			target.row = other_in_range(0, BOARD_SIZE - 1, current.row);
 		}
 
-		log::Write("get new sqare row = " + std::to_string(target.row) + "; column = " + std::to_string(target.col));
 		return target;
 	}
 

@@ -30,13 +30,13 @@ namespace chess
 			const bool isMoved{m_board->Move_roock(m_id, target)};
 			if (isMoved)
 			{
-	//			Log::Write("Rook " + std::to_string(m_id) + " move number " + std::to_string(step) +
-	//					   " -> (" + std::to_string(target.row) + ", " + std::to_string(target.col) + ")");
+				log::Write("Rook " + std::to_string(m_id) + " move number " + std::to_string(step) +
+						   " -> (" + std::to_string(target.row) + ", " + std::to_string(target.col) + ")");
 			}
 			else
 			{
-	//			Log::Write("Rook " + std::to_string(m_id) + " move number " + std::to_string(step) +
-	//					   " -> timeout");
+				log::Write("Rook " + std::to_string(m_id) + " move number " + std::to_string(step) +
+						   " -> timeout");
 			}
 
 			if (step < TOTAL_STEPS - 1)
