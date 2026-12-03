@@ -34,11 +34,11 @@ namespace
 
 namespace chess
 {
-	Board::Board(int rook_count):
+	Board::Board(std::size_t rook_count):
 		m_rook_count{rook_count},
 		m_cells{}
 	{
-		for (int id{1}; id <= rook_count; ++id)
+		for (std::size_t id{1}; id <= rook_count; ++id)
 		{
 			while (true)
 			{
@@ -53,7 +53,7 @@ namespace chess
 		}
 	}
 
-	bool Board::Move_roock(int rook_id, Square target)
+	bool Board::Move_roock(std::size_t rook_id, Square target)
 	{
 		std::unique_lock lock{m_mutex};
 
@@ -82,7 +82,7 @@ namespace chess
 		return true;
 	}
 
-	Square Board::Get_position(int rook_id) const
+	Square Board::Get_position(std::size_t rook_id) const
 	{
 		std::lock_guard lock{m_mutex};
 		const auto position{m_positions.find(rook_id)};

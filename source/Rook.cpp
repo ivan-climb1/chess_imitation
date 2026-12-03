@@ -5,16 +5,17 @@
 
 #include <chrono>
 #include <string>
+#include <thread>
 
 namespace
 {
-	constexpr int TOTAL_STEPS{50};
+	constexpr std::size_t TOTAL_STEPS{50};
 	constexpr auto SLEEP_TIME{std::chrono::milliseconds(300)};
 }
 
 namespace chess
 {
-	Rook::Rook(int id, std::shared_ptr<Board> board):
+	Rook::Rook(std::size_t id, std::shared_ptr<Board> board):
 		m_id{id},
 		m_board{board}
 	{
@@ -22,7 +23,7 @@ namespace chess
 
 	void Rook::Run()
 	{
-		for (int step{1}; step <= TOTAL_STEPS; ++step)
+		for (std::size_t step{1}; step <= TOTAL_STEPS; ++step)
 		{
 			Square current{m_board->Get_position(m_id)};
 			Square target{m_random.Next_square(current)};
@@ -39,7 +40,7 @@ namespace chess
 						   " -> timeout");
 			}
 
-			if (step < TOTAL_STEPS - 1)
+			if (step < TOTAL_STEPS)
 			{
 				std::this_thread::sleep_for(SLEEP_TIME);
 			}

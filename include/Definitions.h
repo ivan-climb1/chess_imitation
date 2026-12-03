@@ -5,7 +5,7 @@
 
 namespace chess
 {
-	constexpr size_t BOARD_SIZE{8};
+	constexpr std::size_t BOARD_SIZE{8};
 }
 
 #endif /* DEFINITIONS_H */

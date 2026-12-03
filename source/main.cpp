@@ -1,12 +1,14 @@
 #include "Simulation.h"
 
 #include <iostream>
+#include <cstddef>
 
 int main()
 {
 	std::cout << "Hello! This programm imitation chess game!" << std::endl;
 
-	chess::Simulation simulation(4);
+	constexpr std::size_t ROOT_COUNT{4};
+	chess::Simulation simulation(ROOT_COUNT);
 	simulation.Start();
 
 	std::cout << "Finish! Goodbye" << std::endl;

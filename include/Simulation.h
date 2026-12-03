@@ -5,13 +5,14 @@
 #include "Rook.h"
 
 #include <vector>
+#include <cstddef>
 
 namespace chess
 {
 	class Simulation
 	{
 	public:
-		explicit Simulation(int rook_count);
+		explicit Simulation(std::size_t rook_count);
 		void Start();
 
 	private:

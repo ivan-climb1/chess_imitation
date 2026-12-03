@@ -5,17 +5,18 @@
 #include "Random.h"
 
 #include <memory>
+#include <cstddef>
 
 namespace chess
 {
 	class Rook
 	{
 	public:
-		Rook(int id, std::shared_ptr<Board> board);
+		Rook(std::size_t id, std::shared_ptr<Board> board);
 		void Run();
 
 	private:
-		int m_id;
+		std::size_t m_id;
 		Random m_random;
 		std::shared_ptr<Board> m_board;
 	};

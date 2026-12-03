@@ -13,7 +13,7 @@ namespace chess
 
 	int Random::Board_index()
 	{
-		return random_between(0, BOARD_SIZE - 1);
+		return random_between(0, static_cast<int>(BOARD_SIZE - 1));
 	}
 
 	Square Random::Next_square(Square current)
@@ -22,11 +22,11 @@ namespace chess
 
 		if (need_move_by_columns())
 		{
-			target.col = other_in_range(0, BOARD_SIZE - 1, current.col);
+			target.col = other_in_range(0, static_cast<int>(BOARD_SIZE - 1), current.col);
 		}
 		else
 		{
-			target.row = other_in_range(0, BOARD_SIZE - 1, current.row);
+			target.row = other_in_range(0, static_cast<int>(BOARD_SIZE - 1), current.row);
 		}
 
 		return target;

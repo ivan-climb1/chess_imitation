@@ -4,11 +4,11 @@
 
 namespace chess
 {
-	Simulation::Simulation(int rook_count):
+	Simulation::Simulation(std::size_t rook_count):
 		m_board{std::make_shared<Board>(rook_count)}
 	{
 		m_rooks.reserve(rook_count);
-		for (int id{1}; id <= rook_count; ++id)
+		for (std::size_t id{1}; id <= rook_count; ++id)
 		{
 			m_rooks.emplace_back(Rook{id, m_board});
 		}
