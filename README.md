@@ -1,14 +1,14 @@
 ### Description
 
-This repository implement chess game. Several rooks move simultaneously across a chessboard. If a rook cannot make a move, it waits until the path becomes clear.
+This repository implements chess game. Several rooks move simultaneously across a chessboard. If a rook cannot make a move, it waits until the path becomes clear.
 
 ### How to build
 
-Gust run build.sh script and wait. It will build everything!
+Gust run `build.sh` script and wait. It will build everything!
 
 ### How to run
 
-Go to the new directory build and run chess binary file.
+Go to the new `build/` directory and run chess binary file.
 
 Example:
 
