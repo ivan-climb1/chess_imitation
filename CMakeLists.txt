@@ -1,6 +1,6 @@
 cmake_minimum_required(VERSION 3.12)
 
-set(project_name shess)
+set(project_name chess)
 
 project(${project_name})
 
