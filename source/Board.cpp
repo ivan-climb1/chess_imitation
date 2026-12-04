@@ -53,7 +53,7 @@ namespace chess
 		}
 	}
 
-	bool Board::Move_roock(std::size_t rook_id, Square target)
+	bool Board::Move_rook(std::size_t rook_id, Square target)
 	{
 		std::unique_lock lock{m_mutex};
 
@@ -66,20 +66,41 @@ namespace chess
 		const Square from{position->second};
 		auto deadline{Clock::now() + TIMEOUT};
 
-		while (!is_path_free(from, target))
+		while (true)
 		{
-			if (m_con_var.wait_until(lock, deadline) == std::cv_status::timeout)
+			const auto [path_free, blocked_cell]{is_path_free(from, target)};
+			if (path_free)
 			{
-				return false;
+				make_move(from, target);
+				position->second = target;
+
+				return true;
 			}
+
+			const auto blocked_cell_idx{to_index(blocked_cell)};
+			++m_blocked_cells[blocked_cell_idx];
+
+			const bool cell_freed{m_con_var.wait_until(lock, deadline, [this, blocked_cell_idx]()
+			{
+				return m_blocked_cells.count(blocked_cell_idx) == 0;
+			})};
+
+			if (cell_freed)
+			{
+				continue;
+			}
+
+			const auto it{m_blocked_cells.find(blocked_cell_idx)};
+			if (it != m_blocked_cells.end())
+			{
+				if (--it->second == 0)
+				{
+					m_blocked_cells.erase(it);
+				}
+			}
+
+			return false;
 		}
-
-		m_cells[to_index(from)] = false;
-		m_cells[to_index(target)] = true;
-		position->second = target;
-		m_con_var.notify_all();
-
-		return true;
 	}
 
 	Square Board::Get_position(std::size_t rook_id) const
@@ -94,7 +115,7 @@ namespace chess
 		return position->second;
 	}
 
-	bool Board::is_path_free(Square from, Square to) const
+	std::pair<bool, Square> Board::is_path_free(Square from, Square to) const
 	{
 		int row_step{step_towards(from.row, to.row)};
 		int col_step{step_towards(from.col, to.col)};
@@ -104,7 +125,7 @@ namespace chess
 		{
 			if (m_cells[to_index(current)])
 			{
-				return false;
+				return {false, current};
 			}
 
 			if (current == to)
@@ -116,6 +137,17 @@ namespace chess
 			current.col += col_step;
 		}
 
-		return true;
+		return {true, {}};
+	}
+
+	void Board::make_move(Square from, Square target)
+	{
+		m_cells[to_index(from)] = false;
+		m_cells[to_index(target)] = true;
+
+		if (m_blocked_cells.erase(to_index(from)))
+		{
+			m_con_var.notify_all();
+		}
 	}
 }

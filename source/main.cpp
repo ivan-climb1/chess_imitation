@@ -7,8 +7,8 @@ int main()
 {
 	std::cout << "Hello! This programm imitation chess game!" << std::endl;
 
-	constexpr std::size_t ROOT_COUNT{4};
-	chess::Simulation simulation(ROOT_COUNT);
+	constexpr std::size_t ROOK_COUNT{4};
+	chess::Simulation simulation(ROOK_COUNT);
 	simulation.Start();
 
 	std::cout << "Finish! Goodbye" << std::endl;

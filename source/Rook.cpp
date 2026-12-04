@@ -29,7 +29,7 @@ namespace chess
 			Square current{m_board->Get_position(m_id)};
 			Square target{m_random.Next_square(current)};
 
-			const bool isMoved{m_board->Move_roock(m_id, target)};
+			const bool isMoved{m_board->Move_rook(m_id, target)};
 			if (isMoved)
 			{
 				++step;
