@@ -1,0 +1,4 @@
+services:
+  chess:
+    build: .
+    image: chess_game:1.0
